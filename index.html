@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Blablab</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="logo">
+                <span class="logo-icon">🔷</span>
+                <span class="logo-text">Blablab</span>
+            </div>
+        </div>
+        <div class="header-center">
+            <div class="search-container">
+                <input type="text" placeholder="Search" class="search-input">
+                <span class="search-icon">🔍</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="header-icons">
+                <button class="header-btn">📍</button>
+                <button class="header-btn">🔔</button>
+            </div>
+            <div class="user-profile">
+                <img src="https://placehold.co/32x32?text=User" alt="User Profile" class="profile-img">
+                <span class="user-name">Su Su Khin</span>
+                <span class="user-name">Admin</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Dashboards</span>
+            </a>
+            <a href="#" class="nav-item">
+                <span class="nav-icon">🛍️</span>
+                <span class="nav-text">Shop</span>
+            </a>
+            <a href="#" class="nav-item">
+                <span class="nav-icon">📝</span>
+                <span class="nav-text">Blog</span>
+            </a>
+            <a href="#" class="nav-item">
+                <span class="nav-icon">📈</span>
+                <span class="nav-text">Report</span>
+            </a>
+            <a href="#" class="nav-item">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Stats</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Stats Cards Row -->
+        <section class="stats-row">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-content">
+                    <div class="stat-label">Users</div>
+                    <div class="stat-value">2,485</div>
+                    <div class="stat-change positive">+17%</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-content">
+                    <div class="stat-label">System Failures</div>
+                    <div class="stat-value">48</div>
+                    <div class="stat-change negative">-5%</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🚚</div>
+                <div class="stat-content">
+                    <div class="stat-label">Deliveries</div>
+                    <div class="stat-value">1,756</div>
+                    <div class="stat-change neutral">8%</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🏪</div>
+                <div class="stat-content">
+                    <div class="stat-label">Shops</div>
+                    <div class="stat-value">324</div>
+                    <div class="stat-change positive">+3%</div>
+                </div>
+            </div>
+            <div class="stat-card add-card">
+                <div class="add-icon">+</div>
+            </div>
+        </section>
+
+        <!-- Charts Row -->
+        <section class="charts-row">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Revenue Report</h3>
+                    <span class="chart-period">Points overview</span>
+                </div>
+                <div class="chart-value">
+                    <span class="value">$12,450</span>
+                    <span class="change positive">+8.5%</span>
+                </div>
+                <div class="chart-subtext">
+                    <span class="value">This week</span> 
+                    <span class="change">vs last week</span>
+                </div>
+                <canvas id="revenueChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Order Volume Trends</h3>
+                    <span class="chart-period">Last 30 days</span>
+                </div>
+                <div class="chart-value">
+                    <span class="value">1,847</span>
+                    <span class="change positive">+12.5%</span>
+                </div>
+                <div class="chart-subtext">
+                   <span class="value">Total orders</span> 
+                   <span class="change">growth</span>
+                </div>
+                <canvas id="orderChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Status Grids Row -->
+        <section class="status-row">
+            <div class="status-card">
+                <div class="status-header">
+                    <h3>📱 App Usage Status</h3>
+                </div>
+                <div class="status-grid">
+                    <div class="status-item">
+                        <div class="statusLR">
+                            <div class="status-icon">⏱️</div>
+                            <div class="status-value">10</div>
+                        </div>
+                        <div class="status-label">Registered but not buy</div>
+                    </div>
+                    <div class="status-item">
+                        <div class="statusLR">
+                            <div class="status-icon">⏱️</div>
+                            <div class="status-value">100</div>
+                        </div>
+                        <div class="status-label">Loyal Customers</div>
+                    </div>
+                    <div class="status-item">
+                        <div class="statusLR">
+                            <div class="status-icon">⏱️</div>
+                            <div class="status-value">20</div>
+                        </div>
+                        <div class="status-label">Dormant Users</div>
+                    </div>
+                    <div class="status-item">
+                        <div class="statusLR">
+                            <div class="status-icon">⏱️</div>
+                            <div class="status-value">25</div>
+                        </div>
+                        <div class="status-label">One-time Purcasers</div>
+                    </div>
+                </div>
+            </div>
+            <div class="status-card">
+                <div class="status-header">
+                    <h3>🚚 Shipping Status Summary</h3>
+                </div>
+                <div class="status-grid">
+                    <div class="status-item">
+                        <div class="statusLR">
+                            <div class="status-icon">⏱️</div>
+                            <div class="status-value">10</div>
+                        </div>
+                        <div class="status-label">Awaiting Pickup</div>
+                    </div>
+                    <div class="status-item">
+                        <div class="statusLR">
+                            <div class="status-icon">⏱️</div>
+                            <div class="status-value">20</div>
+                        </div>
+                        <div class="status-label">Delivery Delay</div>
+                    </div>
+                    <div class="status-item">
+                        <div class="statusLR">
+                            <div class="status-icon">⏱️</div>
+                            <div class="status-value">30</div>
+                        </div>
+                        <div class="status-label">Failed Delivery</div>
+                    </div>
+                    <div class="status-item">
+                        <div class="statusLR">
+                            <div class="status-icon">⏱️</div>
+                            <div class="status-value">2%</div>
+                        </div>
+                        <div class="status-label">Delivery Success Rate</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Row -->
+        <section class="bottom-row">
+            <div class="complaints-card">
+                <div class="card-header">
+                    <h3>⚠️ Top Complaint Categories</h3>
+                    <select class="period-select">
+                        <option>Today</option>
+                        <option>This Week</option>
+                        <option>This Month</option>
+                    </select>
+                </div>
+                <div class="complaints-list">
+                    <div class="complaint-item">
+                        <div class="complaint-box">
+                          <span class="complaint-label">Long Delivery Time</span>
+                          <div class="complaint-bar">
+                              <div class="complaint-fill" style="width: 5%"></div>
+                          </div>
+                        </div>
+                        <span class="complaint-percent">5%</span>
+                    </div>
+                    <div class="complaint-item">
+                      <div class="complaint-box">
+                        <span class="complaint-label">Missing Items / Incorrect Order</span>
+                        <div class="complaint-bar">
+                            <div class="complaint-fill" style="width: 25%"></div>
+                        </div>
+                      </div>
+                        <span class="complaint-percent">25%</span>
+                    </div>
+                    <div class="complaint-item">
+                      <div class="complaint-box">
+                        <span class="complaint-label">Pricing Discrepancies</span>
+                        <div class="complaint-bar">
+                            <div class="complaint-fill" style="width: 30%"></div>
+                        </div>
+                      </div>
+                        <span class="complaint-percent">30%</span>
+                    </div>
+                    <div class="complaint-item">
+                      <div class="complaint-box">
+                        <span class="complaint-label">Food Quality Issues / Cold Food</span>
+                        <div class="complaint-bar">
+                            <div class="complaint-fill" style="width: 20%"></div>
+                        </div>
+                      </div>
+                        <span class="complaint-percent">20%</span>
+                    </div>
+                    <div class="complaint-item">
+                      <div class="complaint-box">
+                        <span class="complaint-label">Attitude Issues</span>
+                        <div class="complaint-bar">
+                            <div class="complaint-fill" style="width: 30%"></div>
+                        </div>
+                      </div>
+                        <span class="complaint-percent">30%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="todo-card">
+                <div class="card-header">
+                    <h3>📋 To do list</h3>
+                    <button class="add-task-btn">+ Add Task</button>
+                </div>
+                <div class="todo-list">
+                    <div class="todo-item">
+                        <input type="checkbox" class="todo-checkbox">
+                        <span class="todo-text">Daily task from...</span>
+                        <button class="todo-menu">⋯</button>
+                    </div>
+                    <div class="todo-item">
+                        <input type="checkbox" class="todo-checkbox">
+                        <span class="todo-text">Task 2</span>
+                        <button class="todo-menu">⋯</button>
+                    </div>
+                    <div class="todo-item">
+                        <input type="checkbox" class="todo-checkbox">
+                        <span class="todo-text">Task 3</span>
+                        <button class="todo-menu">⋯</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Performance Row -->
+        <section class="performance-row">
+            <div class="satisfaction-card">
+                <div class="card-header_B">
+                    <h3>Customer Satisfaction</h3>
+                    <span class="period">Based on 342 reviews</span>
+                </div>
+                <div class="satisfaction-score">
+                    <span class="score">4.6</span>
+                    <div class="stars">
+                        <span class="star filled">⭐</span>
+                        <span class="star filled">⭐</span>
+                        <span class="star filled">⭐</span>
+                        <span class="star filled">⭐</span>
+                        <span class="star filled">⭐</span>
+                    </div>
+                    <span class="rating-text">Excellent rating</span>
+                </div>
+            </div>
+            <div class="delivery-card">
+                <div class="card-header_C">
+                    <h3>Delivery Performance</h3>
+                    <button class="view-all">View all</button>
+                </div>
+                <div class="delivery-metrics">
+                    <div class="metric-item">
+                        <canvas id="deliveryChart1" width="130" height="100"></canvas>
+                        <div class="metric-value">2.4h</div>
+                        <div class="metric-label">Avg Delivery Time</div>
+                    </div>
+                    <div class="metric-item">
+                        <canvas id="deliveryChart2" width="130" height="100"></canvas>
+                        <div class="metric-value">90%</div>
+                        <div class="metric-label">On-Time Rate</div>
+                    </div>
+                    <div class="metric-item">
+                        <canvas id="deliveryChart3" width="130" height="100"></canvas>
+                        <div class="metric-value">1,247</div>
+                        <div class="metric-label">Total Deliveries</div>
+                    </div>
+                </div>
+            </div>
+            <div class="resolution-card">
+                <div class="card-header_B">
+                    <h3>Issue Resolution Time</h3>
+                    <span class="period">Average response</span>
+                </div>
+                <div class="resolution-content">
+                  <div class="stats_flex">
+                    <div class="resolution-time">
+                        <span class="time">2.3</span>
+                        <span class="unit">Hours</span>
+                    </div>
+                    <span class="stat-label1">Fast Response</span>
+                  </div>
+                    <div class="resolution-stats">
+                        <div class="stat">
+                            <span class="stat-value">95%</span>
+                            <span class="stat-label">Resolved in 24h</span>
+                        </div>
+                    
+                        <div class="stat">
+                            <span class="stat-value">142</span>
+                            <span class="stat-label">Issues this month</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
